@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta tags for proper document setup and SEO -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Basic Plan pricing card with responsive design">
+    <title>Pricing Card - Basic Plan</title>
+    
+    <!-- Internal CSS styles for the pricing card component -->
+    <style>
+        /* ===== CSS RESET AND BASE STYLES ===== */
+        /* Reset all default browser styles for consistent rendering */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ===== BODY STYLES ===== */
+        /* Main page background and layout setup */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            /* Beautiful gradient background for visual appeal */
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            /* Center the pricing card both horizontally and vertically */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* ===== PRICING CARD CONTAINER ===== */
+        /* Main card wrapper with modern styling */
+        .pricing-card {
+            background-color: #ffffff;
+            border-radius: 12px; /* Rounded corners for modern look */
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+            padding: 2rem;
+            text-align: center;
+            max-width: 350px; /* Maximum width for optimal readability */
+            width: 100%; /* Responsive width */
+            /* Smooth transition for hover effects */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Hover effect to lift the card slightly */
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ===== CARD HEADER SECTION ===== */
+        /* Header area containing title and price */
+        .card-header {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Plan title styling */
+        .plan-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Price display styling */
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #38a169; /* Green color for positive pricing */
+            margin-bottom: 0.25rem;
+        }
+
+        /* Price period text (e.g., "/month") */
+        .price-period {
+            font-size: 0.875rem;
+            color: #718096;
+            font-weight: 500;
+        }
+
+        /* ===== FEATURES LIST SECTION ===== */
+        /* Container for the list of plan features */
+        .features-list {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        /* Individual feature item styling */
+        .features-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e2e8f0; /* Subtle border between items */
+            position: relative; /* For positioning the checkmark */
+            padding-left: 1.5rem; /* Space for the checkmark */
+        }
+
+        /* Remove border from last feature item */
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Checkmark icon before each feature */
+        .features-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #38a169; /* Green checkmark */
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* ===== CALL-TO-ACTION BUTTON ===== */
+        /* Primary action button styling */
+        .cta-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%; /* Full width button */
+            margin-top: 1rem;
+        }
+
+        /* Button hover effect */
+        .cta-button:hover {
+            background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+            transform: translateY(-2px); /* Slight lift effect */
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Button active state (when clicked) */
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        /* Button focus state for keyboard navigation */
+        .cta-button:focus {
+            outline: 3px solid rgba(102, 126, 234, 0.3);
+            outline-offset: 2px;
+        }
+
+        /* ===== RESPONSIVE DESIGN BREAKPOINTS ===== */
+        /* Mobile devices (up to 480px) */
+        @media (max-width: 480px) {
+            .pricing-card {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+
+            .plan-title {
+                font-size: 1.5rem;
+            }
+
+            .plan-price {
+                font-size: 2rem;
+            }
+
+            .features-list li {
+                padding: 0.5rem 0;
+                padding-left: 1.25rem;
+            }
+        }
+
+        /* Small mobile devices (up to 320px) */
+        @media (max-width: 320px) {
+            .pricing-card {
+                padding: 1rem;
+            }
+
+            .plan-title {
+                font-size: 1.25rem;
+            }
+
+            .plan-price {
+                font-size: 1.75rem;
+            }
+        }
+
+        /* ===== ACCESSIBILITY FEATURES ===== */
+        /* High contrast mode support for users with visual impairments */
+        @media (prefers-contrast: high) {
+            .pricing-card {
+                border: 2px solid #000;
+            }
+
+            .cta-button {
+                border: 2px solid #000;
+            }
+        }
+
+        /* Reduced motion support for users with vestibular disorders */
+        @media (prefers-reduced-motion: reduce) {
+            .pricing-card,
+            .cta-button {
+                transition: none;
+            }
+
+            .pricing-card:hover {
+                transform: none;
+            }
+
+            .cta-button:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main content area with semantic HTML structure -->
+    <main class="pricing-card" role="main" aria-labelledby="plan-title">
+        
+        <!-- Card header section containing title and pricing -->
+        <header class="card-header">
+            <h2 id="plan-title" class="plan-title">Basic Plan</h2>
+            <div class="price-container">
+                <span class="plan-price">$9.99</span>
+                <span class="price-period">/month</span>
+            </div>
+        </header>
+
+        <!-- Features section with list of plan benefits -->
+        <section class="features-section" aria-labelledby="features-title">
+            <!-- Hidden heading for screen readers -->
+            <h3 id="features-title" class="sr-only">Plan Features</h3>
+            <ul class="features-list" role="list">
+                <li>1 GB Storage</li>
+                <li>Basic Support</li>
+                <li>All Core Features</li>
+            </ul>
+        </section>
+
+        <!-- Footer section containing the call-to-action button -->
+        <footer class="card-footer">
+            <button class="cta-button" type="button" aria-describedby="plan-title">
+                Start Trial
+            </button>
+        </footer>
+    </main>
+
+    <!-- ===== ACCESSIBILITY UTILITIES ===== -->
+    <!-- Screen reader only class for hiding content visually but keeping it accessible -->
+    <style>
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</body>
+</html>
